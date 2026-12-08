@@ -88,14 +88,14 @@ function writeLetter(instant){
     t.setAttribute('clip-path',`url(#lwc${i})`);
     return {t,r,x0:bb.x,full:bb.width,y:+t.getAttribute('y')};
   });
-  // 글자마다 걸리는 시간: 보통 85~155ms, 띄어쓰기는 짧게, 문장부호에서는 잠깐 멈춘다
-  const steps=[];let time=900;
+  // 글자마다 걸리는 시간: 보통 45~75ms, 띄어쓰기는 짧게, 문장부호에서는 잠깐 멈춘다 (8줄 전체 약 8초)
+  const steps=[];let time=600;
   lines.forEach(function(l, li) {
     const s=l.t.textContent;
     for(let i=1;i<=s.length;i++){const ch=s[i-1];
-      time+=ch===' '?70:/[.,!?:]/.test(ch)?280:85+Math.random()*70;
+      time+=ch===' '?40:/[.,!?:]/.test(ch)?170:45+Math.random()*30;
       steps.push({li,w:l.t.getSubStringLength(0,i),time});}
-    time+=420;});
+    time+=220;});
   function finish(){cancelAnimationFrame(writeRAF);lines.forEach(function(l) {l.r.setAttribute('width',l.full+12);});pen.setAttribute('opacity',0);L.classList.add('done');svg.onclick=null;}
   if(instant){finish();return;}
   svg.onclick=finish;
