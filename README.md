@@ -15,11 +15,34 @@
 - [발표 대본](presentation/speaker-notes.md): 슬라이드별 발표 대본. 발표 화면에는 대본 기능이 없습니다.
 - [웹 프로토타입](prototype/index.html): 수면에서 4,000m 해저까지 탐색한 뒤 수면으로 돌아오는 Three.js 웹입니다.
 
+### 프로토타입 코드 구조
+
+```
+prototype/
+├─ index.html          HTML 구조만
+├─ css/style.css       스타일 (구역별 주석)
+└─ js/
+   ├─ main.js          시작점: 초기 상태 + 매 프레임 애니메이션 루프
+   ├─ data.js          화면 문구 · 깊이 배치 데이터 (유물, 감정 생물, 구역 안내, 툴팁)
+   ├─ state.js         여러 파일이 함께 쓰는 상태
+   ├─ ui.js            2D UI(HTML) 갱신
+   ├─ input.js         마우스 · 3D 클릭
+   ├─ depth.js         스크롤 ↔ 깊이(m) ↔ 3D 높이 변환
+   ├─ config.js        URL 파라미터(캡처용 디버그 옵션)
+   ├─ core.js          렌더러 · 장면 · 카메라
+   ├─ utils.js         수학 · 노이즈 · 고정 시드 난수
+   ├─ perf.js          ?perf 성능 표시 (FPS · draw call)
+   └─ world/           3D 오브젝트 (environment, caustics, glass, glow, ocean, island,
+                       diver, splash, underwater, fish, relics, creatures, seafloor)
+```
+
+문구나 유물·감정 생물 내용을 바꿀 때는 `js/data.js`만 고치면 됩니다. 각 파일 맨 위 주석에 역할이 적혀 있습니다.
+
 ## 실행
 
-파일을 내려받아 `presentation/index.html` 또는 `prototype/index.html`을 브라우저로 열면 됩니다. 외부 글꼴과 Three.js를 CDN에서 불러오므로 인터넷 연결이 필요합니다. GitHub 파일 화면의 Raw 링크는 웹 실행 화면이 아닙니다.
+발표는 파일을 내려받아 `presentation/index.html`을 브라우저로 바로 열면 됩니다. 프로토타입은 JS 모듈 파일로 나뉘어 있어서 파일을 직접 열면(`file://`) 브라우저가 모듈을 막습니다. 아래처럼 로컬 서버로 열어야 합니다. 외부 글꼴과 Three.js를 CDN에서 불러오므로 인터넷 연결이 필요합니다. GitHub 파일 화면의 Raw 링크는 웹 실행 화면이 아닙니다.
 
-로컬 서버로 열려면 저장소 폴더에서 다음 명령을 실행합니다.
+저장소 폴더에서 다음 명령을 실행합니다.
 
 ```sh
 python -m http.server 8000

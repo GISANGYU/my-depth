@@ -1,0 +1,122 @@
+/* =========================================================
+   나의 깊이 · 스타일
+   3D 장면은 <canvas id="gl">에 그려지고, 아래는 그 위에 겹치는 2D UI다.
+   ========================================================= */
+
+/* ---------- 기본 · 공통 ---------- */
+:root{--amber:#ffb547;--cyan:#5ff2e6;--coral:#ff6b5a;--font:"Pretendard",-apple-system,system-ui,sans-serif;--hand:"Nanum Pen Script",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0b1a2e;font-family:var(--font);color:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{height:1500vh}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(220,250,255,.9),rgba(95,200,230,.6));opacity:0}
+.ui{position:fixed;pointer-events:none;transition:opacity .8s ease,transform .8s ease}
+.ui.hide{opacity:0;transform:translateY(10px)}
+.shadow{text-shadow:0 2px 18px rgba(0,20,40,.5)}
+
+/* ---------- 타이틀 · 스크롤 안내 ---------- */
+#title{left:6vw;top:11vh}
+#title .eb{font-size:15px;font-weight:600;opacity:.8;letter-spacing:-.01em}
+#title h1{font-size:clamp(56px,8vw,120px);font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:14px}
+#title p{font-size:clamp(17px,1.6vw,22px);margin-top:18px;opacity:.92;line-height:1.5}
+#hint{left:50%;bottom:6vh;transform:translateX(-50%);text-align:center;font-size:15px;font-weight:600;pointer-events:auto;cursor:pointer}
+#hint.hide{transform:translateX(-50%) translateY(10px)}
+#hint svg{display:block;margin:10px auto 0;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+
+/* ---------- 깊이 미터 · 현재 깊이 ---------- */
+#meter{right:2.4vw;top:50%;transform:translateY(-50%);width:110px;height:min(72vh,620px)}
+#readout{left:6vw;bottom:6vh}
+#readout .num{font-size:clamp(44px,5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+#readout .num small{font-size:.45em;margin-left:6px;opacity:.7}
+#readout .zone{font-size:15px;font-weight:600;opacity:.8;margin-top:8px}
+
+/* ---------- 자기소개 (SVG 필기, 3.5–48m) ---------- */
+#intro{left:6vw;top:14vh;max-width:560px}
+#intro svg{width:min(520px,80vw);display:block;overflow:visible}
+.hw{font-family:var(--hand);font-size:84px;fill:transparent;stroke:#fff;stroke-width:1.2;stroke-dasharray:900;stroke-dashoffset:900}
+#intro.play .hw{animation:write 2s ease forwards,fillin .7s ease forwards}
+#intro.play .hw1{animation-delay:.2s,1.9s}
+#intro.play .hw2{animation-delay:1.3s,3s}
+#intro .facts{margin-top:18px;opacity:0;transition:opacity .8s 3.2s}
+#intro.play .facts{opacity:1}
+#intro .facts p{font-size:clamp(15px,1.3vw,18px);line-height:1.7;opacity:.95}
+#intro .facts b{color:var(--amber);font-weight:600}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill:#fff}}
+
+/* ---------- 구역 안내 · 수면 복귀 후 아웃트로 ---------- */
+#zone,#outro{left:6vw;top:14vh;max-width:min(520px,70vw)}
+#zone .eb,#outro .eb{font-size:14px;font-weight:600;color:var(--cyan);letter-spacing:-.01em}
+#zone h2,#outro h2{font-size:clamp(30px,3vw,44px);font-weight:700;letter-spacing:-.03em;margin-top:8px}
+#zone p,#outro p{font-size:16px;opacity:.88;margin-top:10px;line-height:1.55}
+#outro{pointer-events:auto}#outro.hide{pointer-events:none}
+#outro a{color:var(--amber);text-decoration:none}
+
+/* ---------- 작업 유물 카드 (200–1,000m) ---------- */
+/* 유물 카드: 유물 반대편에 체험 영상 + 설명 + 링크 */
+#card{position:fixed;right:4vw;top:50%;width:min(560px,44vw);max-height:88vh;overflow:auto;transform:translateY(-50%);background:rgba(6,16,30,.8);backdrop-filter:blur(14px);border-radius:20px;padding:16px 16px 22px;transition:opacity .5s,transform .5s;pointer-events:auto;scrollbar-width:none}
+#card.hide{opacity:0;transform:translateY(-47%);pointer-events:none}
+#card.left{right:auto;left:4vw}
+#card.left.hide{transform:translateY(-47%)}
+#card svg.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#card svg.frame rect{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-dasharray:101;stroke-dashoffset:101;transition:stroke-dashoffset 1.4s ease .1s}
+#card:not(.hide) svg.frame rect{stroke-dashoffset:0}
+#card .x{position:absolute;z-index:2;right:24px;top:24px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+#card .eb{font-size:13px;font-weight:600;color:var(--amber)}
+#card h3{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+#card .role{font-size:14px;opacity:.7;margin-top:4px}
+#card .desc{font-size:16px;line-height:1.6;margin-top:16px;opacity:.92}
+#card .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#card .chips span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,181,71,.16);color:var(--amber)}
+#card .media{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#02060c}
+#card .media video{width:100%;height:100%;object-fit:cover;display:block}
+#card .media .rec{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:999px}
+#card .body{padding:16px 14px 0}
+#card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#card .links a{font-size:13.5px;font-weight:600;color:#05070b;background:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;transition:background .2s}
+#card .links a:not(:first-child){background:rgba(255,255,255,.12);color:#fff}
+#card .links a:hover{background:var(--amber);color:#05070b}
+
+/* ---------- 감정 생물 이름표 (1,000m~) ---------- */
+#labels .lab{position:fixed;transform:translate(-50%,-100%);text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;width:220px}
+#labels .lab.show{opacity:1}
+#labels .lab b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em}
+#labels .lab span{display:block;font-family:var(--hand);font-size:24px;line-height:1.15;margin-top:4px;color:#d9f6ff}
+#labels .lab i{display:block;width:1px;height:28px;margin:8px auto 0;background:linear-gradient(#fff,transparent)}
+
+/* ---------- 해저의 편지 (SVG 필기, 4,000m) ---------- */
+#letter{position:fixed;left:50%;top:50%;width:min(500px,86vw,62vh);transform:translate(-50%,-48%) scale(.96);opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
+#letter.show{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#letter svg{width:100%;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+#letter .paper{transform-box:fill-box;transform-origin:center top;transform:scaleY(0)}
+#letter.show .paper{animation:unroll 1s cubic-bezier(.2,.7,.2,1) forwards .1s}
+.lw{font-family:var(--hand);font-size:38px;fill:#2b1d0c}
+#letter .meta{opacity:0;transition:opacity .8s}#letter.done .meta{opacity:1}
+#letter .site{font-family:var(--hand);font-size:34px;fill:#b0541c;text-decoration:underline;cursor:pointer}#letter .sign{font-family:var(--hand);font-size:34px;fill:#2b1d0c}
+#letter .pen{transition:opacity .4s}#letter svg{cursor:pointer}
+#letter .btns{display:flex;justify-content:center;gap:10px;margin-top:18px;opacity:0;transition:opacity .6s}#letter.done .btns{opacity:1}
+#letter .btns a,#letter .btns button{font:600 15px var(--font);color:#05070b;background:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none}
+#letter .btns a{background:var(--amber)}
+
+@keyframes unroll{to{transform:scaleY(1)}}
+@keyframes fill2{to{fill:#3a2a12}}
+
+/* ---------- 물고기 툴팁 (0–200m) ---------- */
+#tip{position:fixed;pointer-events:none;background:rgba(5,12,24,.78);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .2s;white-space:nowrap}
+#tip b{display:block;font-size:17px;color:var(--amber)}
+#tip.show{opacity:1}
+
+/* ---------- 캡처용 모드: ?final 애니메이션 없이 완성 상태, ?bare UI 숨김 ---------- */
+html.final .hw{stroke-dashoffset:0!important;fill:#fff!important;animation:none!important}
+html.final .lw{clip-path:none!important}
+html.final #letter .paper{transform:none!important;animation:none!important}
+html.final #letter .meta,html.final #letter .btns{opacity:1;transition:none}
+html.final #intro .facts{opacity:1;transition:none}
+html.final .ui,html.final #card,html.final #letter,html.final #labels .lab,html.final #card svg.frame rect{transition:none!important}
+html.bare .ui,html.bare #labels{display:none}
+/* ---------- 반응형 · 접근성 ---------- */
+@media (max-width:700px){#meter{right:0;width:84px}#intro .facts p{font-size:14px}#card{right:4vw;left:4vw;width:auto;top:auto;bottom:3vh;transform:none}}
+@media (prefers-reduced-motion:reduce){#hint svg{animation:none}}
+
+body.card-open #zone{opacity:0!important}
