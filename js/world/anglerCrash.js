@@ -82,7 +82,8 @@ function face(g, dir, k) {   // 머리(+X)를 dir 쪽으로. 다른 업데이트
   st.cur.slerp(st.q, k); g.quaternion.copy(st.cur);
 }
 
-const T1 = 1.25, TC = .32, T2 = 3.6, T3 = 4.4, T4 = 6.4;   // 도착 · 금 퍼짐 · 머무름 끝 · 되돌아가기 시작 · 끝
+// 시간표(초): 0~TG 천천히 다가옴 → TG~T1 확! 돌진 → 부딪힘 · 금 퍼짐(TC) → 머무름 → T3부터 되돌아감 → T4 끝
+const TG = 1.0, T1 = 1.28, TC = .22, T2 = 2.5, T3 = 2.75, T4 = 4.5;
 export function updateCrash(dt) {
   if (!st) return;
   const g = st.g, home = g.position.clone();   // tripoSwap 업데이트가 이번 프레임에 정한 원래 자리
@@ -91,10 +92,19 @@ export function updateCrash(dt) {
   const t = st.t, fwd = camera.getWorldDirection(new V());
   const right = new V().crossVectors(fwd, up).normalize();
   const E = camera.position.clone().addScaledVector(fwd, DIST + .35).addScaledVector(up, -.12);   // 유리 바로 뒤
-  if (t < T1) {   // 돌진: 점점 빨라지며 좌우 · 위아래로 출렁인다
-    const s = t / T1, e = s * s * s, w = 1 - s;
-    const p = st.from.clone().lerp(E, e).addScaledVector(right, Math.sin(s * Math.PI * 3) * .9 * w).addScaledVector(up, Math.sin(s * Math.PI * 2 + .5) * .45 * w);
-    face(g, p.clone().sub(st.prev).lengthSq() > 1e-6 ? p.clone().sub(st.prev) : camera.position.clone().sub(p), .35);
+  if (t < T1) {
+    // 1) 0~1초: 카메라 쪽으로 슬슬 다가오며 물결치듯 유영 (거리의 25%만)
+    // 2) 마지막 0.28초: 확! 남은 거리를 한 번에 돌진
+    const mid = st.from.clone().lerp(E, .25);
+    let p;
+    if (t < TG) {
+      const s = t / TG, e = s * s * (3 - 2 * s);
+      p = st.from.clone().lerp(mid, e).addScaledVector(right, Math.sin(s * Math.PI * 2) * .35).addScaledVector(up, Math.sin(s * Math.PI * 2 + .6) * .15);
+    } else {
+      const s = (t - TG) / (T1 - TG), e = s * s * s;
+      p = mid.clone().lerp(E, e);
+    }
+    face(g, camera.position.clone().sub(p).addScaledVector(right, t < TG ? Math.sin(t * 4) * .6 : 0), t < TG ? .12 : .5);   // 다가오는 내내 카메라를 본다
     g.position.copy(p); st.prev.copy(p);
   } else if (t < T3) {
     if (!st.hit) {
@@ -125,7 +135,7 @@ const gLocal = new V();
 function shatter(dt, k) {
   const P = st.pane;
   gLocal.set(0, -2.2, 0).applyQuaternion(P.g.quaternion.clone().invert());
-  const drag = Math.exp(-dt * 1.1), fade = Math.max(0, 1 - Math.max(0, k - 1.6) / 1.2);
+  const drag = Math.exp(-dt * 1.1), fade = Math.max(0, 1 - Math.max(0, k - 1.0) / .9);   // 깨지고 1초 뒤부터 0.9초 동안 사라짐
   glassMat.opacity = .2 * fade; edgeMat.opacity = .85 * fade;
   P.shards.forEach(function (s) {
     if (k < s.delay) return;

@@ -5,7 +5,8 @@
 ## 웹에서 보기
 
 - [최종 기획 발표](https://gisangyu.github.io/my-depth/presentation/)
-- [프로토타입 체험](https://gisangyu.github.io/my-depth/prototype/)
+- [나의 깊이 체험](https://gisangyu.github.io/my-depth/)
+- [기말 발표](https://gisangyu.github.io/my-depth/presentation/final.html)
 
 발표 마지막 슬라이드의 ‘프로토타입 체험하기’를 누르면 새 탭에서 체험 화면이 열립니다.
 
@@ -13,12 +14,13 @@
 
 - [기획 발표](presentation/index.html): 36장으로 구성된 HTML 슬라이드. 발표용 이미지를 함께 포함합니다.
 - [발표 대본](presentation/speaker-notes.md): 슬라이드별 발표 대본. 발표 화면에는 대본 기능이 없습니다.
-- [웹 프로토타입](prototype/index.html): 수면에서 4,000m 해저까지 탐색한 뒤 수면으로 돌아오는 Three.js 웹입니다.
+- [기말 발표](presentation/final.html) · [기말 발표 대본](presentation/final-speaker-notes.md): 시연과 함께 진행하는 16쪽 HTML 슬라이드와 대본입니다.
+- [나의 깊이](index.html): 저장소 맨 위가 웹 본체입니다. 수면에서 4,000m 해저까지 탐색한 뒤 수면으로 돌아오는 Three.js 웹입니다.
 
-### 프로토타입 코드 구조
+### 코드 구조
 
 ```
-prototype/
+my-depth/
 ├─ index.html          HTML 구조만
 ├─ css/style.css       스타일 (구역별 주석)
 └─ js/
@@ -48,7 +50,7 @@ prototype/
 python -m http.server 8000
 ```
 
-발표는 `http://localhost:8000/presentation/`, 프로토타입은 `http://localhost:8000/prototype/`에서 확인합니다.
+발표는 `http://localhost:8000/presentation/`, 웹은 `http://localhost:8000/`에서 확인합니다. 예전 주소 `prototype/`은 맨 위로 이동시킵니다.
 
 ## 조작
 

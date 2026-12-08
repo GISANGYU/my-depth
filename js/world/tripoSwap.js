@@ -338,7 +338,8 @@ async function swapFish() {
   const b = geo.boundingBox, s = b.getSize(new V()), c = b.getCenter(new V());
   // 머리 = +Z (Object3D.lookAt 방향). 길이를 기존 물고기(약 1.8)에 맞추고, 원래처럼 머리 쪽 1/3 지점을 원점으로
   const k = 1.8 / s.z;
-  geo.translate(-c.x, -c.y, -c.z); geo.scale(k, k, k); geo.translate(0, 0, .15);
+  geo.translate(-c.x, -c.y, -c.z); geo.rotateY(Math.PI);                     // Tripo 물고기는 머리가 -Z → 헤엄 방향(+Z)으로 뒤집는다 (꼬리 흔들림도 -Z 쪽에 걸림)
+  geo.scale(k, k, k); geo.translate(0, 0, .15);
   geo.computeVertexNormals();
   fishA.mesh.geometry = geo; fishB.mesh.geometry = geo;
 }

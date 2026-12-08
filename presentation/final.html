@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 깊이 기말 발표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#1d1d1f; --mute:#6e6e73; --mute2:#86868b; --parch:#f5f5f7; --hair:#e0e0e0;
+  --blue:#0066cc; --blue2:#2997ff; --amber:#ffb547; --cyan:#5ff2e6;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; --hand:"Nanum Pen Script",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:84px 112px 70px;display:none;overflow:hidden;background:#fff}
+.slide.on{display:block}
+.slide.parch{background:var(--parch)}
+.slide.dark{background:#000;color:#f5f5f7}
+.slide.navy{background:#0b1a2e;color:#f5f5f7}
+.eyebrow{font-size:18px;font-weight:600;color:var(--mute2);letter-spacing:-.01em}
+.dark .eyebrow,.navy .eyebrow{color:#a1a1a6}
+h1{font-size:150px;font-weight:700;letter-spacing:-.045em;line-height:1}
+h2{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:12px}
+h3{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.lead{font-size:25px;line-height:1.5;color:var(--mute);letter-spacing:-.015em;margin-top:18px;max-width:1200px}
+.dark .lead,.navy .lead{color:#a1a1a6}
+.lead b,.body b{color:var(--ink);font-weight:600}
+.dark .lead b,.navy .lead b,.dark .body b,.navy .body b{color:#f5f5f7}
+.body{font-size:18px;line-height:1.55;color:var(--mute);letter-spacing:-.01em}
+.dark .body,.navy .body{color:#a1a1a6}
+.cap{font-size:14.5px;color:var(--mute2);line-height:1.45}
+.cap b{color:var(--ink)}.dark .cap b,.navy .cap b{color:#f5f5f7}
+.center{text-align:center}
+.blue{color:var(--blue)}.dark .blue,.navy .blue{color:var(--blue2)}
+.card{background:var(--parch);border-radius:18px;padding:28px 28px 26px}
+.parch .card{background:#fff}
+.dark .card{background:#1d1d1f}.navy .card{background:rgba(255,255,255,.06)}
+.card .k{font-size:14.5px;font-weight:600;color:var(--mute2);margin-bottom:8px}
+.card h3{margin-bottom:8px}
+.img{display:block;width:100%;object-fit:cover;border-radius:16px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px}
+.grid{display:grid;gap:22px}
+table.t{width:100%;border-collapse:collapse;font-size:18px;line-height:1.5}
+table.t th{text-align:left;font-size:14.5px;font-weight:600;color:var(--mute2);padding:0 14px 11px 0;border-bottom:1px solid var(--hair)}
+table.t td{padding:13px 14px 13px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--mute)}
+table.t td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.dark table.t th,.navy table.t th{border-color:#424245}
+.dark table.t td,.navy table.t td{border-color:#424245;color:#a1a1a6}
+.dark table.t td:first-child,.navy table.t td:first-child{color:#f5f5f7}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e8f0fb;color:var(--blue);vertical-align:middle;margin-left:6px;white-space:nowrap}
+.dark .tag,.navy .tag{background:rgba(41,151,255,.16);color:var(--blue2)}
+.k3,.k2{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;white-space:nowrap}
+.k3{background:#e8f0fb;color:var(--blue)}.k2{background:#fdf0dc;color:#9a5b00}
+.dark .k3,.navy .k3{background:rgba(41,151,255,.18);color:var(--blue2)}.dark .k2,.navy .k2{background:rgba(255,181,71,.18);color:var(--amber)}
+.foot{position:absolute;left:112px;right:112px;bottom:30px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute2)}
+.dark .foot,.navy .foot{color:#6e6e73}
+.rise{opacity:0;transform:translateY(18px)}
+.on .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,.1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.draw{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000)}
+.on .draw{animation:draw 1.8s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--d,.2s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+pre{font:14px/1.6 ui-monospace,"SF Mono",Consolas,monospace;background:var(--parch);color:var(--ink);border-radius:16px;padding:20px 22px;white-space:pre;overflow:hidden}
+.parch pre{background:#fff}.dark pre,.navy pre{background:#1d1d1f;color:#d2d2d7}
+pre .c{color:var(--mute2)} pre .k{color:var(--blue)} .dark pre .k,.navy pre .k{color:var(--blue2)}
+#nav{position:fixed;right:16px;top:14px;display:flex;gap:8px;z-index:20;opacity:.3;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{font:600 13px var(--font);background:rgba(210,210,215,.64);backdrop-filter:blur(12px);color:#1d1d1f;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--blue);z-index:20;transition:width .3s}
+
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;margin-top:40px}
+.toc a{display:flex;gap:26px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair);color:inherit;text-decoration:none;cursor:pointer;font-size:25px;font-weight:600;letter-spacing:-.02em}
+.toc a span{font-size:16px;color:var(--mute2);width:28px}.toc a em{font-style:normal;font-size:16px;color:var(--mute2);font-weight:500;margin-left:auto}
+.toc a:hover{color:var(--blue)}
+.statement{font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1.12}
+.bleed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0}
+.map{display:grid;grid-template-columns:150px 1fr;margin-top:28px}
+.map div{padding:14px 0;border-bottom:1px solid #424245;font-size:19px;line-height:1.45}
+.map div:nth-child(odd){font-weight:700;color:#f5f5f7}.map div:nth-child(even){color:#a1a1a6}
+.act{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+.act .card{padding:28px 24px}
+.act .in{font-size:14.5px;color:var(--mute2);font-weight:600}
+.act .mean{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:10px 0 10px;color:#f5f5f7}
+.act p{font-size:16px;line-height:1.5;color:#a1a1a6}
+.shots{display:grid;gap:14px}.shots figure{margin:0}
+.shots img{display:block;width:100%;border-radius:12px;object-fit:cover}
+.shots figcaption{font-size:14px;color:#a1a1a6;margin-top:7px;line-height:1.4}
+.parch .shots figcaption,.slide:not(.dark):not(.navy) .shots figcaption{color:var(--mute)}
+.shots figcaption b{color:#f5f5f7;margin-right:6px}
+.parch .shots figcaption b,.slide:not(.dark):not(.navy) .shots figcaption b{color:var(--ink)}
+.scene{display:grid;grid-template-columns:1000px 1fr;gap:44px;align-items:start;margin-top:26px}
+.depth{font-size:70px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.depth small{font-size:28px;margin-left:4px;color:#86868b}
+.scene dt{font-size:13.5px;font-weight:600;color:#86868b;margin-top:16px}
+.scene dd{font-size:17.5px;line-height:1.5;color:#d2d2d7;margin-top:4px}
+.scene dd b{color:#fff;font-weight:600}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);color:#f5f5f7;margin:6px 6px 0 0;white-space:nowrap}
+.bm .card{padding:26px 26px 22px}
+.bm .meta{font-size:13.5px;color:var(--mute2);font-weight:600}
+.bm h3{margin:6px 0 8px}
+.bm .take{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair);font-size:16px;line-height:1.5;color:var(--ink)}
+.bm .take b{color:var(--blue)}
+.pal{display:flex;height:150px;border-radius:16px;overflow:hidden}
+.pal div{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14.5px;font-weight:600;line-height:1.4;color:#f5f5f7;background-size:cover;background-position:center;position:relative}
+.pal div::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.55))}
+.pal div span,.pal div b{position:relative}
+.pal span{font-weight:400;opacity:.8;font-size:12.5px}
+.vs2{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:0}
+.vs2 .arr{text-align:center;font-size:26px;color:#86868b}
+
+html.static #nav,html.static #bar{display:none}
+html.static .draw{stroke-dashoffset:0!important;animation:none!important}
+html.static .rise{opacity:1!important;transform:none!important;animation:none!important}
+@media print{@page{size:1600px 900px;margin:0}html,body{overflow:visible;background:none}#stage{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{display:block!important;position:relative;width:1600px;height:900px;break-after:page}#nav,#bar{display:none!important}}
+@media (prefers-reduced-motion:reduce){.on .draw,.on .rise{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark" style="padding:0">
+  <img class="bleed" src="img/final/b_island.jpg" alt="">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,0) 68%)"></div>
+  <div style="position:relative;padding:150px 112px 0">
+    <div class="eyebrow rise">인터랙션웹 · 기말 발표</div>
+    <h1 class="rise" style="--d:.2s;margin-top:22px">나의 깊이</h1>
+    <p class="lead rise" style="--d:.35s;font-size:30px;color:#f5f5f7;margin-top:28px">스크롤 한 번으로 4,000m를 내려가며<br>유기상을 알아가는 자기소개 웹</p>
+  </div>
+  <div class="foot"><span>디지털미디어디자인과 2학년 · 22561061 유기상 · 2026.12</span><span class="pg"></span></div>
+</section>
+
+<!-- 2 순서 -->
+<section class="slide">
+  <div class="eyebrow">발표 순서</div>
+  <h2>표현 방식을 소개한 뒤, 직접 내려가 보겠습니다.</h2>
+  <div class="toc">
+    <a onclick="go(2)"><span>01</span>과제 조건을 푼 방식<em>3</em></a>
+    <a onclick="go(3)"><span>02</span>깊이로 표현한 나<em>4–5</em></a>
+    <a onclick="go(5)"><span>03</span>시연<em>6–10</em></a>
+    <a onclick="go(10)"><span>04</span>SVG 애니메이션<em>11</em></a>
+    <a onclick="go(11)"><span>05</span>움직임과 디자인 의도<em>12–13</em></a>
+    <a onclick="go(13)"><span>06</span>디벨롭 과정 · 코드 정리<em>14–15</em></a>
+  </div>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 과제 조건 -->
+<section class="slide parch">
+  <div class="eyebrow">01 · 과제 조건을 푼 방식</div>
+  <h2>조건 네 가지를 잠수 하나로 묶었습니다.</h2>
+  <table class="t" style="margin-top:44px">
+    <tr><th style="width:240px">과제 조건</th><th>나의 깊이에서</th></tr>
+    <tr><td>나를 표현하는 웹</td><td>바다의 깊이를 <b>저를 알아가는 정도</b>로 삼았습니다. 얕은 곳에서는 인사를, 깊은 곳에서는 고민과 편지를 만납니다.</td></tr>
+    <tr><td>원스크롤 페이지</td><td>한 페이지를 위에서 아래로 스크롤하면 잠수부가 수면에서 <b>4,000m 해저</b>까지 내려갑니다. 마지막에는 버튼 하나로 수면에 돌아옵니다.</td></tr>
+    <tr><td>SVG 애니메이션</td><td>깊이 눈금, 손글씨 인사, 작업 카드 테두리, 병 속 편지를 <b>SVG로 그리고 움직였습니다.</b></td></tr>
+    <tr><td>정리된 코드</td><td>한 파일이던 코드를 <b>역할별 모듈</b>로 나눴습니다. 화면 문구는 <b>data.js 한 곳</b>에서 고칩니다.</td></tr>
+  </table>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 깊이 = 나 -->
+<section class="slide navy">
+  <div class="eyebrow">02 · 깊이로 표현한 나</div>
+  <h2>내려갈수록 조금 더 솔직한 이야기를 만납니다.</h2>
+  <p class="lead">사람을 처음 만나면 이름부터 말하고, 가까워지면 해 온 일을, 더 가까워지면 고민을 꺼냅니다. 그 순서를 수심에 맞췄습니다.</p>
+  <div class="map" style="margin-top:36px">
+    <div>0m</div><div>섬의 부두에서 손을 흔들다 물로 뛰어듭니다. 입수 직후 손글씨로 인사합니다.</div>
+    <div>0–200m</div><div>물고기 떼 속 주황 물고기에 마우스를 올리면 제가 쓰는 도구와 쓴 곳이 나옵니다.</div>
+    <div>200–1,000m</div><div>절벽에 놓인 물건 여섯 개가 제가 해 온 작업과 포트폴리오 사이트입니다.</div>
+    <div>1,000m~</div><div>어두운 심해에서는 램프로 생물을 비춰야 평소 꺼내지 않는 고민이 보입니다.</div>
+    <div>4,000m</div><div>모래 위 병을 열면 손글씨 편지가 써지고, 버튼을 누르면 수면으로 돌아옵니다.</div>
+  </div>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 잠수부 -->
+<section class="slide dark">
+  <div class="eyebrow">02 · 깊이로 표현한 나</div>
+  <h2>작은 잠수부가 저를 대신해 함께 내려갑니다.</h2>
+  <div class="grid" style="grid-template-columns:900px 1fr;gap:48px;margin-top:34px;align-items:start">
+    <img class="img" src="img/final/f_intro.jpg" alt="" style="height:506px">
+    <div>
+      <p class="body" style="font-size:20px">얼굴은 헬멧 속 <b>빛나는 두 눈</b>만 보이게 했습니다. 표정은 눈 모양과 몸짓으로만 전합니다.</p>
+      <table class="t" style="margin-top:26px;font-size:17px">
+        <tr><th>장면</th><th>반응</th></tr>
+        <tr><td>섬</td><td>손을 흔들며 기다립니다</td></tr>
+        <tr><td>입수</td><td>눈이 커지며 놀랍니다</td></tr>
+        <tr><td>심해</td><td>눈이 떨리며 긴장합니다</td></tr>
+        <tr><td>카드를 열 때</td><td>눈이 반달로 웃습니다</td></tr>
+        <tr><td>수면 복귀</td><td>두 팔을 들고 올라갑니다</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>잠수부: Tripo로 만든 모델에 Blender로 뼈대를 넣고 웹에서 팔다리를 움직임</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 시연 -->
+<section class="slide dark" style="padding:0">
+  <img class="bleed" src="img/final/b_intro.jpg" alt="">
+  <div class="shade" style="background:rgba(0,0,0,.55)"></div>
+  <div style="position:relative;padding:210px 112px 0" class="center">
+    <div class="eyebrow">03 · 시연</div>
+    <p class="statement" style="margin-top:20px">직접 내려가 보겠습니다.</p>
+    <a href="https://gisangyu.github.io/my-depth/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:14px;margin-top:44px;padding:18px 34px;border-radius:999px;background:#f5f5f7;color:#111;text-decoration:none;font-size:24px;font-weight:700">나의 깊이 열기 ↗</a>
+    <p class="body" style="margin-top:26px;color:#d2d2d7">섬 → 입수 인사 → 물고기 → 작업 카드 → 심해 생물 → 편지 → 수면 복귀</p>
+  </div>
+  <div class="foot"><span>gisangyu.github.io/my-depth</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 0–200m -->
+<section class="slide dark">
+  <div class="eyebrow">03 · 시연 · 0–200m</div>
+  <h2>부두에서 뛰어들면 손글씨로 인사합니다.</h2>
+  <div class="shots" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
+    <figure><img src="img/final/f_island.jpg" alt="" style="height:254px"><figcaption><b>0m</b>스크롤을 시작하면 잠수부가 몸을 굽혔다 뛰어듭니다.</figcaption></figure>
+    <figure><img src="img/final/f_intro.jpg" alt="" style="height:254px"><figcaption><b>20m</b>'안녕하세요, 유기상입니다.'가 한 획씩 그려집니다.</figcaption></figure>
+    <figure><img src="img/final/f_fish.jpg" alt="" style="height:254px"><figcaption><b>110m</b>은빛 물고기는 마우스를 살짝 비켜 가고, 주황 물고기는 도구를 알려 줍니다.</figcaption></figure>
+  </div>
+  <div class="foot"><span>오른쪽 깊이 눈금은 스크롤에 맞춰 현재 수심을 가리킵니다</span><span class="pg"></span></div>
+</section>
+
+<!-- 8 200–1000m -->
+<section class="slide dark">
+  <div class="eyebrow">03 · 시연 · 200–1,000m</div>
+  <h2>작업마다 그 작업다운 물건을 만들었습니다.</h2>
+  <div class="shots" style="grid-template-columns:repeat(3,1fr);margin-top:30px">
+    <figure><img src="img/final/f_chest.jpg" alt="" style="height:236px"><figcaption><b>CHROMA</b>상자가 열리면 네모 안 원이 복사되어 빠져나오는 로고가 떠오릅니다.</figcaption></figure>
+    <figure><img src="img/final/f_mirror.jpg" alt="" style="height:236px"><figcaption><b>inside_gisang</b>거울에 감정 캐릭터 다섯이 번갈아 비칩니다.</figcaption></figure>
+    <figure><img src="img/final/f_arcade.jpg" alt="" style="height:236px"><figcaption><b>SmilePizza</b>마우스를 올리면 오락기 화면에 실제 플레이가 켜집니다.</figcaption></figure>
+    <figure><img src="img/final/f_limen.jpg" alt="" style="height:236px"><figcaption><b>SNOOZE · LIMEN</b>영사기 벽에 전시 영상이 흐릅니다.</figcaption></figure>
+    <figure><img src="img/final/f_cube.jpg" alt="" style="height:236px"><figcaption><b>포트폴리오 사이트</b>사이트의 상징인 빨간 큐브가 떠 있다가 호버하면 한 바퀴 돕니다.</figcaption></figure>
+    <div class="card" style="background:rgba(255,255,255,.06)"><div class="k">작업 카드</div><h3 style="color:#f5f5f7">설명 대신 실제 화면</h3><p class="body" style="margin-top:10px">카드마다 실제 사이트를 조작한 15~20초 영상과 바로 가는 링크를 넣었습니다. 카드는 물건 반대쪽에 열립니다.</p></div>
+  </div>
+  <div class="foot"><span>weatherUp(560m)은 풍향계: 열리면 화살표가 돌고 우산이 펴집니다</span><span class="pg"></span></div>
+</section>
+
+<!-- 9 1000m~ -->
+<section class="slide dark">
+  <div class="eyebrow">03 · 시연 · 1,000m~</div>
+  <h2>고민은 비춰야 보이고, 건드리면 반응합니다.</h2>
+  <div class="shots" style="grid-template-columns:1fr 1.25fr 1fr;margin-top:34px;align-items:start">
+    <figure><img src="img/final/f_jelly.jpg" alt="" style="height:300px"><figcaption><b>불안 · 1,200m</b>가장자리부터 흔들리는 해파리. 램프를 비추면 이름과 글이 드러납니다.</figcaption></figure>
+    <figure><img src="img/final/f_crash.jpg" alt="" style="height:300px"><figcaption><b>말 못 한 말 · 1,500m</b>초롱아귀를 누르면 화면으로 돌진해 유리를 깨고 튀어나옵니다. 삼키던 말이 터져 나오는 순간입니다.</figcaption></figure>
+    <figure><img src="img/final/f_turtle.jpg" alt="" style="height:300px"><figcaption><b>부담 · 2,400m</b>등 위 돌이 하나씩 늘어나는 거북.</figcaption></figure>
+  </div>
+  <p class="body" style="margin-top:22px">다른 생물은 누르면 마우스 반대쪽으로 통 튕기며 팅글팅글 흔들립니다. 비교(소라게), 외로움(오징어)도 같은 구간에 있습니다.</p>
+  <div class="foot"><span>생물 네 종은 뼈대를 넣어 헤엄 · 촉수 움직임이 반복 재생됩니다</span><span class="pg"></span></div>
+</section>
+
+<!-- 10 4000m -->
+<section class="slide dark">
+  <div class="eyebrow">03 · 시연 · 4,000m → 0m</div>
+  <h2>가장 깊은 곳에서 편지를 쓰고, 수면으로 돌아옵니다.</h2>
+  <div class="shots" style="grid-template-columns:1fr 1fr;margin-top:34px">
+    <figure><img src="img/final/f_floor.jpg" alt="" style="height:380px"><figcaption><b>해저</b>모래 둔덕과 바위, 말미잘 사이에 빛나는 병이 놓여 있습니다.</figcaption></figure>
+    <figure><img src="img/final/f_letter.jpg" alt="" style="height:380px"><figcaption><b>편지</b>병을 누르면 편지가 한 글자씩 손글씨로 써집니다. '다시 수면으로'를 누르면 잠수부가 올라가 마지막 인사가 뜹니다.</figcaption></figure>
+  </div>
+  <div class="foot"><span>편지 문구: 혼자 작업하다 보면, 잘된 순간에 제일 먼저 누군가가 떠올라요.</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 SVG -->
+<section class="slide">
+  <div class="eyebrow">04 · SVG 애니메이션</div>
+  <h2>읽어야 하는 것은 SVG로 그리고 움직였습니다.</h2>
+  <div class="grid" style="grid-template-columns:1fr 520px;gap:44px;margin-top:34px;align-items:start">
+    <table class="t">
+      <tr><th style="width:150px">요소</th><th>움직이는 방식</th></tr>
+      <tr><td>깊이 눈금</td><td>오른쪽 SVG 눈금 위 화살표가 스크롤한 수심을 따라 내려갑니다.</td></tr>
+      <tr><td>손글씨 인사</td><td>글자 윤곽선을 <b>stroke-dashoffset</b>으로 한 획씩 그린 뒤 안을 채웁니다.</td></tr>
+      <tr><td>카드 테두리</td><td>카드가 열리면 둥근 네모 테두리가 한 바퀴 그려집니다. <b>pathLength</b>로 카드 크기와 상관없이 네 면을 다 그립니다.</td></tr>
+      <tr><td>병 속 편지</td><td>줄마다 <b>clipPath</b>를 한 글자 너비씩 넓히고 펜촉이 따라갑니다. 문장부호에서 잠깐 쉬고, 누르면 바로 끝까지 써집니다.</td></tr>
+    </table>
+    <pre><span class="c">// 편지: 한 글자씩 드러내기 (ui.js)</span>
+<span class="k">for</span>(let i=1;i&lt;=s.length;i++){
+  const ch=s[i-1];
+  time+=ch===' '?40
+      :/[.,!?]/.test(ch)?170   <span class="c">// 쉼</span>
+      :45+Math.random()*30;
+  steps.push({li, time,
+    w:l.t.getSubStringLength(0,i)});
+}
+<span class="c">// 매 프레임: clipPath 너비 = w</span>
+r.setAttribute('width', st.w+6);</pre>
+  </div>
+  <div class="foot"><span>3D 장면 위에 SVG · HTML 층을 겹쳐 글은 항상 선명하게 읽힙니다</span><span class="pg"></span></div>
+</section>
+
+<!-- 12 움직임 -->
+<section class="slide parch">
+  <div class="eyebrow">05 · 움직임</div>
+  <h2>조작할 것은 적게, 반응은 분명하게.</h2>
+  <p class="lead">스크롤 · 마우스 이동 · 클릭 세 가지만으로 끝까지 둘러볼 수 있게 했습니다.</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:40px">
+    <div class="card"><div class="k">스크롤</div><h3>헤엄 세기</h3><p class="body">빨리 내릴수록 팔다리를 크게 젓고, 멈추면 물속에 떠 있습니다.</p></div>
+    <div class="card"><div class="k">마우스 이동</div><h3>램프와 물고기</h3><p class="body">램프가 마우스를 따라 비추고, 물고기는 가까이 온 마우스만 비켜 갑니다.</p></div>
+    <div class="card"><div class="k">호버</div><h3>미리 반응</h3><p class="body">물건은 빛나고, 오락기는 화면이 켜지고, 큐브는 한 바퀴 돕니다.</p></div>
+    <div class="card"><div class="k">클릭</div><h3>열고 튕기고 깨지고</h3><p class="body">물건은 카드가 열리고, 생물은 통통 튀고, 아귀는 화면을 깹니다.</p></div>
+  </div>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+<!-- 13 디자인 의도 -->
+<section class="slide dark">
+  <div class="eyebrow">05 · 디자인 의도</div>
+  <h2>노을에서 심해까지, 빛은 세 가지 색만 씁니다.</h2>
+  <div class="pal" style="margin-top:36px">
+    <div style="background-image:url(img/final/f_island.jpg)"><b>수면</b><span>따뜻한 노을</span></div>
+    <div style="background-image:url(img/final/f_fish.jpg)"><b>0–200m</b><span>밝은 파랑</span></div>
+    <div style="background-image:url(img/final/f_chest.jpg)"><b>200–1,000m</b><span>남색</span></div>
+    <div style="background-image:url(img/final/f_turtle.jpg)"><b>1,000m~</b><span>검정</span></div>
+    <div style="background-image:url(img/final/f_floor.jpg)"><b>4,000m</b><span>램프 빛</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
+    <div class="card"><div class="k"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#5ff2e6;margin-right:8px"></span>청록 #5ff2e6</div><p class="body">잠수부 눈, 말미잘 촉수처럼 살아 있는 빛</p></div>
+    <div class="card"><div class="k"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffb547;margin-right:8px"></span>주황 #ffb547</div><p class="body">램프, 아귀 미끼, 편지 병처럼 따라갈 빛</p></div>
+    <div class="card"><div class="k"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff6b5a;margin-right:8px"></span>산호 #ff6b5a</div><p class="body">해파리, 관벌레처럼 감정을 띤 생물</p></div>
+  </div>
+  <p class="body" style="margin-top:22px">형태는 장난감처럼 둥글고 단순하게 만들고, 녹이나 긁힘 같은 사실적인 질감은 넣지 않았습니다. 무거운 이야기도 무섭지 않게 보이도록 하려는 선택입니다.</p>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+<!-- 14 디벨롭 -->
+<section class="slide">
+  <div class="eyebrow">06 · 중간 발표 이후</div>
+  <h2>도형으로 만든 장면을 3D 모델로 바꿨습니다.</h2>
+  <div class="vs2" style="margin-top:30px">
+    <figure style="margin:0"><img class="img" src="img/v3/s01_island.jpg" alt="" style="height:300px"><p class="cap" style="margin-top:8px"><b>중간 발표</b> 코드로 만든 도형</p></figure>
+    <div class="arr">→</div>
+    <figure style="margin:0"><img class="img" src="img/final/b_island.jpg" alt="" style="height:300px"><p class="cap" style="margin-top:8px"><b>기말</b> 3D 모델 · 뼈대 · 애니메이션</p></figure>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:28px">
+    <div class="card"><div class="k">모델</div><p class="body">잠수부 · 섬 · 유물 · 생물 · 해저 소품을 Tripo로 만들었습니다.</p></div>
+    <div class="card"><div class="k">뼈대</div><p class="body">Blender에서 잠수부와 생물 네 종에 뼈대와 반복 동작을 넣었습니다.</p></div>
+    <div class="card"><div class="k">가볍게</div><p class="body">웹용으로 압축했습니다. 잠수부는 7MB에서 421KB가 됐습니다.</p></div>
+    <div class="card"><div class="k">콘텐츠</div><p class="body">작업 카드에 실제 사이트 녹화와 링크, 편지 문구를 새로 넣었습니다.</p></div>
+  </div>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+<!-- 15 코드 -->
+<section class="slide parch">
+  <div class="eyebrow">06 · 코드 정리</div>
+  <h2>파일은 역할별로, 문구는 한 곳에.</h2>
+  <div class="grid" style="grid-template-columns:600px 1fr;gap:48px;margin-top:34px;align-items:start">
+    <pre>my-depth/
+├─ index.html     <span class="c">HTML 구조만</span>
+├─ css/style.css  <span class="c">구역별 주석</span>
+└─ js/
+   ├─ main.js     <span class="c">매 프레임 루프</span>
+   ├─ data.js     <span class="c">문구 · 배치 데이터</span>
+   ├─ ui.js       <span class="c">SVG · HTML 갱신</span>
+   ├─ input.js    <span class="c">마우스 · 3D 클릭</span>
+   ├─ depth.js    <span class="c">스크롤 ↔ 수심</span>
+   └─ world/      <span class="c">3D 오브젝트</span>
+      ├─ diver.js · diverModel.js
+      ├─ relics.js · creatures.js
+      ├─ tripoSwap.js <span class="c">모델 교체</span>
+      └─ anglerCrash.js …</pre>
+    <div>
+      <div class="card" style="margin-bottom:18px"><h3>data.js만 고치면 내용이 바뀝니다</h3><p class="body">구역 안내, 작업 카드, 감정 생물 문구, 물고기 툴팁이 모두 data.js에 있습니다.</p></div>
+      <div class="card" style="margin-bottom:18px"><h3>파일마다 맨 위에 역할을 적었습니다</h3><p class="body">어떤 장면을 맡는지, 다른 파일과 무엇을 주고받는지 주석으로 남겼습니다.</p></div>
+      <div class="card"><h3>모델을 빼도 돌아갑니다</h3><p class="body">3D 모델은 기존 도형 위에 덧입히는 방식이라, 모델을 불러오지 못해도 장면이 이어집니다.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>github.com/GISANGYU/my-depth</span><span class="pg"></span></div>
+</section>
+
+<!-- 16 마무리 -->
+<section class="slide dark" style="padding:0">
+  <img class="bleed" src="img/final/b_floor.jpg" alt="">
+  <div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.9))"></div>
+  <div style="position:relative;padding:190px 112px 0" class="center">
+    <div class="eyebrow">마무리</div>
+    <p class="statement" style="margin-top:20px">여기까지, 나의 깊이였습니다.</p>
+    <p class="lead" style="margin:24px auto 0;max-width:1000px;color:#d2d2d7">끝까지 내려와 본 분들이 제가 어떤 작업을 하고<br>어떤 생각을 하는 사람인지 조금 알게 되었으면 합니다.</p>
+    <a href="https://gisangyu.github.io/my-depth/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:16px 30px;border-radius:999px;background:#f5f5f7;color:#111;text-decoration:none;font-size:22px;font-weight:700">나의 깊이 열기 ↗</a>
+    <p style="margin-top:24px;font-size:22px;color:#a1a1a6">감사합니다.</p>
+  </div>
+  <div class="foot"><span>나의 깊이</span><span class="pg"></span></div>
+</section>
+
+</div>
+
+<div id="nav"><button onclick="go(cur-1)">←</button><button onclick="go(cur+1)">→</button><button onclick="fs()">전체화면</button></div>
+<div id="bar"></div>
+<script>
+if(/static/.test(location.search))document.documentElement.classList.add('static');
+const slides=[...document.querySelectorAll('.slide')],N=slides.length;let cur=0;
+slides.forEach((s,i)=>{const p=s.querySelector('.pg');if(p)p.textContent=(i+1)+' / '+N;});
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[cur].classList.remove('on');cur=i;const s=slides[cur];void s.offsetWidth;s.classList.add('on');
+  history.replaceState(null,'','#'+(cur+1));document.getElementById('bar').style.width=((cur+1)/N*100)+'%';}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(N-1);
+  if(e.key==='f'||e.key==='F')fs();});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

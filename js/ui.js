@@ -177,5 +177,5 @@ export function updateHUD(dNow,tSince,s){
   show('intro',inIntro);if(inIntro&&!introPlayed){introPlayed=true;$('intro').classList.add('play');}
   let zi=-1;ZONES.forEach(function(z, i) {if(dNow>=z.a&&dNow<z.b)zi=i;});if(state.ascending||state.letterOpen&&zi===3)zi=-1;setZone(zi);
   show('outro',state.ascended&&!state.ascending&&dNow<3);
-  if(state.phase==='under'&&s<.002&&dNow<9&&!state.ascended&&!state.ascending)show('title',true);else if(state.phase!=='island')show('title',false);
+  if(state.phase!=='island')show('title',false);   // 제목은 섬에서만. 뛰어든 뒤 위로 스크롤해도 다시 뜨지 않는다(입수 인사와 겹침)
 }
